@@ -4,7 +4,7 @@ using NUnit.Framework;
 
 //namespace PlaywrightTest;
 [TestFixture]
-public class Tests : PageTest
+public class AlertHandling : PageTest
 {
     const string messageAfterButton = "You successfully clicked an alert";
 
@@ -15,7 +15,7 @@ public class Tests : PageTest
     }
 
     [Test]
-    public async Task AlertHandling()
+    public async Task AlertHandlingSuccessfulMessage()
     {
         await Page.GetByRole(AriaRole.Link, new() { Name = "JavaScript Alerts" }).ClickAsync();
         Page.Dialog += async (_, dialog) =>
@@ -25,7 +25,5 @@ public class Tests : PageTest
         await Page.GetByRole(AriaRole.Button, new() { Name = "Click for JS Alert" }).ClickAsync();
         Assert.That(await Page.GetByText(messageAfterButton).IsVisibleAsync());
     }
-
-
 }
 

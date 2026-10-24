@@ -17,22 +17,15 @@ public class Tests : PageTest
     [Test]
     public async Task AlertHandling()
     {
-        await Page.GetByRole(AriaRole.Link, new() {Name ="JavaScript Alerts"}).ClickAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = "JavaScript Alerts" }).ClickAsync();
+        Page.Dialog += async (_, dialog) =>
+        {
+            await dialog.AcceptAsync();
+        };
         await Page.GetByRole(AriaRole.Button, new() { Name = "Click for JS Alert" }).ClickAsync();
         Assert.That(await Page.GetByText(messageAfterButton).IsVisibleAsync());
     }
+
+
 }
 
-/* public class Tests
-{
-    [SetUp]
-    public void Setup()
-    {
-    }
-
-    [Test]
-    public void Test1()
-    {
-        Assert.Pass();
-    }
-} */

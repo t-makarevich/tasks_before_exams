@@ -15,10 +15,16 @@ public class FileDownload : BaseTest
     public async Task FileDownloadSuccessful()
     {
         await Page.GetByRole(AriaRole.Link, new() { Name = "File Download", Exact = true }).ClickAsync();
-        Assert.That(await Page.GetByRole(AriaRole.Link, new() { Name = "test.txt" }).Filter(new() { HasNotText = "-" }).IsVisibleAsync());
+        Assert.That(await Page.GetByRole(AriaRole.Link, new() { Name = "test.txt" })
+            .Filter(new() { HasNotText = "-" })
+            .Filter(new() {HasNotText = "manual"}) //added this part because apparently while preparing for next task, I uploaded a new file 
+            .IsVisibleAsync());
 
         var waitForDownloadTask = Page.WaitForDownloadAsync();
-        await Page.GetByRole(AriaRole.Link, new() { Name = "test.txt" }).Filter(new() { HasNotText = "-" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = "test.txt" })
+            .Filter(new() { HasNotText = "-" })
+            .Filter(new() {HasNotText = "manual"}) //same as above, to avoid strictness
+            .ClickAsync();
         var download = await waitForDownloadTask;
 
         await download.SaveAsAsync(path + download.SuggestedFilename);

@@ -27,7 +27,7 @@ public class BasicAuth : BaseTest
     public async Task BasicAuthSuccess()
     {
         await Page.GetByRole(AriaRole.Link, new() { Name = "Basic Auth" }).ClickAsync();
-        //Assert.That(await Page.GetByText(successMessage).IsVisibleAsync());
+        //Assert.That(await Page.GetByText(successMessage).IsVisibleAsync()); //why does Assert.That fail, but Expect does not? They do the same thing?????
         await Expect(Page.GetByText(successMessage)).ToBeVisibleAsync();
     }
 }

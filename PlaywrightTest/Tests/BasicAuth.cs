@@ -2,9 +2,9 @@ using Microsoft.Playwright.NUnit;
 using Microsoft.Playwright;
 
 [TestFixture]
-public class BasicAuth : PageTest
+public class BasicAuth : BaseTest
 {
-    const string successMessage = "Congratulations!";
+    const string successMessage = "Congratulations! You must have the proper credentials.";
     public override BrowserNewContextOptions ContextOptions() //how to remember that whaaaaaaaaat T.T
     {
         return new BrowserNewContextOptions()
@@ -17,16 +17,17 @@ public class BasicAuth : PageTest
         };
 }
 
-    [SetUp]
+/*     [SetUp]
     public async Task Setup()
     {
         await Page.GotoAsync("https://the-internet.herokuapp.com/");
-    }
+    } */
 
     [Test]
     public async Task BasicAuthSuccess()
     {
         await Page.GetByRole(AriaRole.Link, new() { Name = "Basic Auth" }).ClickAsync();
-        Assert.That(await Page.GetByText(successMessage).IsVisibleAsync());
+        //Assert.That(await Page.GetByText(successMessage).IsVisibleAsync());
+        await Expect(Page.GetByText(successMessage)).ToBeVisibleAsync();
     }
 }

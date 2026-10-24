@@ -4,15 +4,15 @@ using NUnit.Framework;
 
 //namespace PlaywrightTest;
 [TestFixture]
-public class AlertHandling : PageTest
+public class AlertHandling : BaseTest
 {
     const string messageAfterButton = "You successfully clicked an alert";
 
-    [SetUp]
+/*     [SetUp]
     public async Task OpenMainPage()
     {
         await Page.GotoAsync("https://the-internet.herokuapp.com/");
-    }
+    } */
 
     [Test]
     public async Task AlertHandlingSuccessfulMessage()

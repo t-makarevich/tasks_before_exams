@@ -38,9 +38,10 @@ public class FilterSortCart : PageTest
         /* foreach (var price in itemPrices)
         {
             Console.WriteLine(price);
-        } */
+        } */ 
 
-        for (int j = 0; j < itemPrices.Count; j++)
+        Assert.That(itemPrices, Is.Ordered.Ascending);
+        /* for (int j = 0; j < itemPrices.Count; j++)
         {
             if (j != itemPrices.Count - 1)
             {
@@ -49,6 +50,6 @@ public class FilterSortCart : PageTest
                     Assert.Fail("Items are not sorted correctly.");
                 }
             }
-        }
+        } */
     }
 }

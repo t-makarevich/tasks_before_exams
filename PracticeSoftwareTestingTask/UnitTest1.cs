@@ -51,5 +51,8 @@ public class FilterSortCart : PageTest
                 }
             }
         } */
+
+        await sortedItems.First.ClickAsync();
+        await Expect(Page.GetByLabel("unit-price")).ToContainTextAsync(itemPrices[0].ToString(CultureInfo.InvariantCulture));
     }
 }

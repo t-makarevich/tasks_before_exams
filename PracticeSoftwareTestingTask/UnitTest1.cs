@@ -12,8 +12,11 @@ public class FilterSortCart : PageTest
     }
 
     [Test]
-    public async Task SearchByBrand()
+    public async Task FilterSortAddToCartTest()
     {
         await Page.GetByRole(AriaRole.Checkbox, new() {Name = "MightyCraft Hardware"}).CheckAsync();
+
+        await Page.GetByRole(AriaRole.Combobox, new() {Name = "sort"}).SelectOptionAsync("Price (Low - High)");
+
     }
 }

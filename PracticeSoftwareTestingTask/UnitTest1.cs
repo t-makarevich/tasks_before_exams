@@ -1,5 +1,7 @@
-﻿using Microsoft.Playwright;
+﻿using System.Globalization;
+using Microsoft.Playwright;
 using Microsoft.Playwright.NUnit;
+using Microsoft.VisualBasic;
 
 namespace PracticeSoftwareTestingTask;
 
@@ -18,5 +20,35 @@ public class FilterSortCart : PageTest
 
         await Page.GetByRole(AriaRole.Combobox, new() {Name = "sort"}).SelectOptionAsync("Price (Low - High)");
 
+        await Page.WaitForRequestFinishedAsync(); 
+        var sortedItems = Page.Locator("[data-test='product-price']");
+        int sortedItemsCount = await sortedItems.CountAsync();
+        //Console.WriteLine(sortedItemsCount); //check if I used the correct locator
+
+        List<decimal> itemPrices = new List<decimal>();
+        for (int i = 0; i < sortedItemsCount; i++)
+        {
+            string textPrice = (await sortedItems.Nth(i).TextContentAsync()).Trim('$');
+            decimal price = decimal.Parse(textPrice, CultureInfo.InvariantCulture);
+
+            itemPrices.Add(price);
+        }
+
+        //for debugging purposes
+        /* foreach (var price in itemPrices)
+        {
+            Console.WriteLine(price);
+        } */
+
+        for (int j = 0; j < itemPrices.Count; j++)
+        {
+            if (j != itemPrices.Count - 1)
+            {
+                if (itemPrices[j] > itemPrices[j+1])
+                {
+                    Assert.Fail("Items are not sorted correctly.");
+                }
+            }
+        }
     }
 }

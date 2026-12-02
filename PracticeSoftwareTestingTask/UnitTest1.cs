@@ -1,15 +1,19 @@
-﻿namespace PracticeSoftwareTestingTask;
+﻿using Microsoft.Playwright;
+using Microsoft.Playwright.NUnit;
 
-public class Tests
+namespace PracticeSoftwareTestingTask;
+
+public class FilterSortCart : PageTest
 {
     [SetUp]
-    public void Setup()
+    public async Task GoToWebsite()
     {
+        await Page.GotoAsync("https://practicesoftwaretesting.com/");
     }
 
     [Test]
-    public void Test1()
+    public async Task SearchByBrand()
     {
-        Assert.Pass();
+        await Page.GetByRole(AriaRole.Checkbox, new() {Name = "MightyCraft Hardware"}).CheckAsync();
     }
 }

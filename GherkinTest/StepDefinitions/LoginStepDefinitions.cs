@@ -8,6 +8,7 @@ public class LoginStepDefinitions
     private bool _loginResult;
     //private string _username;
     //private string _password;
+    
     [Given("username is {string}")]
     public void GivenUsernameIs(string username)
     {

@@ -11,11 +11,11 @@ public class LoginTests
        _loginPage = new LoginPage();
     }
 
-    [TestCase("admin", "admin123", ExpectedResult = true)]
+    [TestCase("admin", "admin123", ExpectedResult = true)] //[TestCase("tesxt", "text", true)]
     [TestCase("user", "user123", ExpectedResult = true)]
     [TestCase("", "user123", ExpectedResult = false)]
     [TestCase("user", "", ExpectedResult = false)]
-    public bool CheckPassword(string username, string password)
+    public bool CheckPassword(string username, string password) //
     {
         _loginPage.EnterUsername(username);
         _loginPage.EnterPassword(password);

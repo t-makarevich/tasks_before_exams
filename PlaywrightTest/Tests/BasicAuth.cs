@@ -17,16 +17,20 @@ public class BasicAuth : BaseTest
         };
 }
 
-/*     [SetUp]
-    public async Task Setup()
+    [SetUp]
+    public async Task SaveAuth()
     {
-        await Page.GotoAsync("https://the-internet.herokuapp.com/");
-    } */
+        await Context.StorageStateAsync(new()
+        {
+            Path = "../../../.auth/state.json"
+        });
+    } 
 
     [Test]
     public async Task BasicAuthSuccess()
     {
         await Page.GetByRole(AriaRole.Link, new() { Name = "Basic Auth" }).ClickAsync();
+        await Page.WaitForLoadStateAsync();
         //Assert.That(await Page.GetByText(successMessage).IsVisibleAsync()); //why does Assert.That fail, but Expect does not? They do the same thing?????
         await Expect(Page.GetByText(successMessage)).ToBeVisibleAsync();
     }

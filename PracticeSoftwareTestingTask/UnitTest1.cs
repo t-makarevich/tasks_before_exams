@@ -11,6 +11,7 @@ public class FilterSortCart : PageTest
     public async Task GoToWebsite()
     {
         await Page.GotoAsync("https://practicesoftwaretesting.com/");
+        await Page.GetByRole(AriaRole.Link, new() {Name = "Practice Software Testing - Toolshop"}).IsVisibleAsync();
     }
 
     [Test]
@@ -25,7 +26,7 @@ public class FilterSortCart : PageTest
         {
             Console.WriteLine("MighyCraft Hardware tools are unavailable");
         }
-        
+
         await Page.GetByRole(AriaRole.Combobox, new() {Name = "sort"}).SelectOptionAsync("Price (Low - High)");
 
         await Page.WaitForResponseAsync("https://api.practicesoftwaretesting.com/products"); //attempt to improve the waiting, but I can't be sure yet if it works like I expect it to...
@@ -43,10 +44,10 @@ public class FilterSortCart : PageTest
         }
 
         //for debugging purposes
-        foreach (var price in itemPrices)
+        /* foreach (var price in itemPrices)
         {
             Console.WriteLine(price);
-        } 
+        }  */
 
         Assert.That(itemPrices, Is.Ordered.Ascending);
         /* for (int j = 0; j < itemPrices.Count; j++)
@@ -62,5 +63,9 @@ public class FilterSortCart : PageTest
 
         await sortedItems.First.ClickAsync();
         await Expect(Page.GetByLabel("unit-price")).ToContainTextAsync(itemPrices[0].ToString(CultureInfo.InvariantCulture));
+
+        await Page.GetByRole(AriaRole.Button, new() {Name = "Add to cart"}).ClickAsync();
+        await Expect(Page.GetByText("Product added to shopping cart.")).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() {Name = "Cart"})).ToContainTextAsync("1");
     }
 }

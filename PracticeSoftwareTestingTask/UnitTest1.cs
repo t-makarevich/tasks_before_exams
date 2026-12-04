@@ -5,7 +5,18 @@ using Microsoft.VisualBasic;
 using NUnit.Framework.Internal;
 
 namespace PracticeSoftwareTestingTask;
-
+/// <summary>
+/// 
+/// Goals of task: 
+/// - open website, 
+/// - filter items by Brand "MightyCraft Hardware",
+/// - sort by price from lowest to highest
+/// - open the first sorted item
+/// - add the item to cart
+/// - open cart
+/// - increase the quantity of the item to 3
+/// 
+/// </summary>
 public class FilterSortCart : PageTest
 {
     [SetUp]

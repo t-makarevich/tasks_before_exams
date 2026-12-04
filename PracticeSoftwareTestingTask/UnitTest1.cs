@@ -2,6 +2,7 @@
 using Microsoft.Playwright;
 using Microsoft.Playwright.NUnit;
 using Microsoft.VisualBasic;
+using NUnit.Framework.Internal;
 
 namespace PracticeSoftwareTestingTask;
 
@@ -67,5 +68,13 @@ public class FilterSortCart : PageTest
         await Page.GetByRole(AriaRole.Button, new() {Name = "Add to cart"}).ClickAsync();
         await Expect(Page.GetByText("Product added to shopping cart.")).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Link, new() {Name = "Cart"})).ToContainTextAsync("1");
+
+        await Page.GetByRole(AriaRole.Link, new() {Name = "Cart"}).ClickAsync();
+        await Expect(Page.GetByRole(AriaRole.Button, new() {Name = "Proceed to checkout"})).ToBeVisibleAsync();
+        
+        decimal oneItemPrice = decimal.Parse((await Page.Locator("[data-test='product-price']").TextContentAsync()).Trim('$'), CultureInfo.InvariantCulture);
+        var totalPrice = 3 * oneItemPrice;
+        await Page.GetByRole(AriaRole.Spinbutton, new() {Name = "Quantity for"}).FillAsync("3");
+        await Expect(Page.Locator("[data-test='line-price']")).ToContainTextAsync(totalPrice.ToString(CultureInfo.InvariantCulture));
     }
 }

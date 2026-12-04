@@ -16,11 +16,19 @@ public class FilterSortCart : PageTest
     [Test]
     public async Task FilterSortAddToCartTest()
     {
-        await Page.GetByRole(AriaRole.Checkbox, new() {Name = "MightyCraft Hardware"}).CheckAsync();
-
+        //Since page is dynamic, the option is not always there
+        var MightyCraftSorting = await Page.GetByRole(AriaRole.Checkbox, new() {Name = "MightyCraft Hardware"}).IsVisibleAsync();
+        if (MightyCraftSorting)
+        {
+            await Page.GetByRole(AriaRole.Checkbox, new() {Name = "MightyCraft Hardware"}).CheckAsync();
+        } else
+        {
+            Console.WriteLine("MighyCraft Hardware tools are unavailable");
+        }
+        
         await Page.GetByRole(AriaRole.Combobox, new() {Name = "sort"}).SelectOptionAsync("Price (Low - High)");
 
-        await Page.WaitForRequestFinishedAsync(); 
+        await Page.WaitForResponseAsync("https://api.practicesoftwaretesting.com/products"); //attempt to improve the waiting, but I can't be sure yet if it works like I expect it to...
         var sortedItems = Page.Locator("[data-test='product-price']");
         int sortedItemsCount = await sortedItems.CountAsync();
         //Console.WriteLine(sortedItemsCount); //check if I used the correct locator
@@ -35,10 +43,10 @@ public class FilterSortCart : PageTest
         }
 
         //for debugging purposes
-        /* foreach (var price in itemPrices)
+        foreach (var price in itemPrices)
         {
             Console.WriteLine(price);
-        } */ 
+        } 
 
         Assert.That(itemPrices, Is.Ordered.Ascending);
         /* for (int j = 0; j < itemPrices.Count; j++)
